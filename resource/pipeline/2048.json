@@ -1,0 +1,27 @@
+{
+    "$schema": "https://raw.githubusercontent.com/MaaXYZ/MaaFramework/main/tools/pipeline.schema.json",
+    "$comment": "Let the Agent perform one scaled, fuzzy page gate, then let the custom solver recognize the board and perform one swipe per iteration.",
+    "2048_Main": {
+        "recognition": "Custom",
+        "custom_recognition": "2048_PageGate",
+        "action": "Custom",
+        "custom_action": "2048_SolveStep",
+        "post_delay": 300,
+        "next": ["2048_SolveStep"],
+        "timeout": 0,
+        "on_error": ["2048_Stop"]
+    },
+    "2048_SolveStep": {
+        "recognition": "DirectHit",
+        "action": "Custom",
+        "custom_action": "2048_SolveStep",
+        "post_delay": 300,
+        "next": ["2048_SolveStep"],
+        "timeout": 5000,
+        "on_error": ["2048_Stop"]
+    },
+    "2048_Stop": {
+        "recognition": "DirectHit",
+        "action": "StopTask"
+    }
+}
